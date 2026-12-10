@@ -22,3 +22,16 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+# Security Audit Suite (local authorized testing only — do not commit)
+security-audit-suite/
+
+# Build / Dependencies / IDE / OS
+backend/target/
+automation-test/target/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+*.log

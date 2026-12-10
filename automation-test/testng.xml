@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CARIF_AISOF309_Suite" parallel="tests" thread-count="2" verbose="2">
+
+    <listeners>
+        <listener class-name="org.testng.reporters.EmailableReporter2" />
+        <listener class-name="org.testng.reporters.XMLReporter" />
+    </listeners>
+
+    <!-- Nhánh 1: Chạy song song toàn bộ 6 nhóm kiểm thử trên Google Chrome -->
+    <test name="Chrome_Tests">
+        <parameter name="browser" value="chrome" />
+        <groups>
+            <run>
+                <include name="showroom" />
+                <include name="booking" />
+                <include name="register" />
+                <include name="auth" />
+                <include name="admin" />
+                <include name="security" />
+            </run>
+        </groups>
+        <classes>
+            <class name="com.carif.automation.CarifFullSystemTest" />
+        </classes>
+    </test>
+
+    <!-- Nhánh 2: Chạy song song toàn bộ 6 nhóm kiểm thử trên Microsoft Edge -->
+    <test name="Edge_Tests">
+        <parameter name="browser" value="edge" />
+        <groups>
+            <run>
+                <include name="showroom" />
+                <include name="booking" />
+                <include name="register" />
+                <include name="auth" />
+                <include name="admin" />
+                <include name="security" />
+            </run>
+        </groups>
+        <classes>
+            <class name="com.carif.automation.CarifFullSystemTest" />
+        </classes>
+    </test>
+
+</suite>
